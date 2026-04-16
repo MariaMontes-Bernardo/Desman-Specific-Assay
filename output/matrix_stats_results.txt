@@ -1,0 +1,46 @@
+--- SUMMARY STATISTICS ---
+# A tibble: 3 × 6
+  Matrix mean_ct sd_ct     n se_ct porcentual_detection
+  <fct>    <dbl> <dbl> <int> <dbl>                <dbl>
+1 Faeces    28.8  3.59    13 0.996                 92.3
+2 Hair      23.4  1.31     9 0.436                100  
+3 Tissue    20.3  4.16    17 1.01                 100  
+
+--- ANOVA RESULTS ---
+Analysis of Variance Table
+
+Response: Ct
+          Df Sum Sq Mean Sq F value   Pr(>F)    
+Matrix     2 540.17  270.08  21.816 6.22e-07 ***
+Residuals 36 445.68   12.38                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- SHAPIRO-WILD TEST ---
+
+	Shapiro-Wilk normality test
+
+data:  residuals(matrix_model)
+W = 0.95224, p-value = 0.09781
+
+
+--- SHAPIRO-WILD TEST ---
+Levene's Test for Homogeneity of Variance (center = median)
+      Df F value  Pr(>F)  
+group  2  2.8835 0.06894 .
+      36                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- TUKEY POST-HOC TEST ---
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = matrix_model)
+
+$Matrix
+                   diff        lwr       upr     p adj
+Hair-Faeces   -5.361126  -9.090460 -1.631791 0.0033900
+Tissue-Faeces -8.548390 -11.717063 -5.379717 0.0000003
+Tissue-Hair   -3.187264  -6.732571  0.358043 0.0852351
+

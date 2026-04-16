@@ -1,0 +1,151 @@
+--- SUMMARY STATISTICS ---
+# A tibble: 12 × 10
+   WaterType Time      N Positives Detection_Rate Mean_Copies    SD Median   Min
+   <fct>     <fct> <int>     <dbl>          <dbl>       <dbl> <dbl>  <dbl> <dbl>
+ 1 Pool      4-7       3         1           33.3      0.19   0.329   0     0   
+ 2 Pool      12-15     3         2           66.7      0.263  0.133   0.34  0.11
+ 3 Pool      21-24     3         0            0        0.0767 0.133   0     0   
+ 4 Pool      24        3         1           33.3      0.3    0.428   0.11  0   
+ 5 Riffle    4-7       3         3          100        1.32   0.282   1.36  1.02
+ 6 Riffle    12-15     3         3          100        1.40   0.852   0.91  0.9 
+ 7 Riffle    21-24     3         3          100        7.68   8.06    3.96  2.15
+ 8 Riffle    24        3         1           33.3      0.263  0.456   0     0   
+ 9 Run       4-7       3         3          100        2.23   2.20    1.25  0.68
+10 Run       12-15     3         2           66.7      0.793  0.793   0.45  0.23
+11 Run       21-24     3         3          100        1.51   1.46    0.91  0.45
+12 Run       24        3         2           66.7      1.17   1.03    1.58  0   
+# ℹ 1 more variable: Max <dbl>
+
+--- BINOMIAL GLMM RESULTS ---
+Formula:          Detected ~ WaterType + Time + (1 | Site_ID)
+Data: edna_data
+      AIC       BIC    logLik -2*log(L)  df.resid 
+ 46.85316  57.93779 -16.42658  32.85316        29 
+Random-effects (co)variances:
+
+Conditional model:
+ Groups  Name        Std.Dev. 
+ Site_ID (Intercept) 3.798e-05
+
+Number of obs: 36 / Conditional model: Site_ID, 12
+
+Fixed Effects:
+
+Conditional model:
+    (Intercept)  WaterTypeRiffle     WaterTypeRun        Time12-15  
+     -1.059e-01        2.691e+00        2.691e+00       -1.968e-06  
+      Time21-24           Time24  
+     -8.011e-01       -2.107e+00  
+
+--- Analysis of Deviance: Detection Model ---
+Analysis of Deviance Table (Type II Wald chisquare tests)
+
+Response: Detected
+           Chisq Df Pr(>Chisq)  
+WaterType 7.7745  2     0.0205 *
+Time      3.5190  3     0.3183  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- GAMMA GLMM RESULTS ---
+Formula:          Copies_uL ~ WaterType + Time + (1 | Site_ID)
+Data: subset(edna_data, Detected == 1)
+      AIC       BIC    logLik -2*log(L)  df.resid 
+ 81.25539  90.67982 -32.62769  65.25539        16 
+Random-effects (co)variances:
+
+Conditional model:
+ Groups  Name        Std.Dev. 
+ Site_ID (Intercept) 2.988e-05
+
+Number of obs: 24 / Conditional model: Site_ID, 11
+
+Dispersion estimate for Gamma family (sigma^2): 0.471 
+
+Fixed Effects:
+
+Conditional model:
+    (Intercept)  WaterTypeRiffle     WaterTypeRun        Time12-15  
+       -0.48387          1.25682          0.93674         -0.46329  
+      Time21-24           Time24  
+        0.81216         -0.03097  
+
+--- Analysis of Deviance: Concentration Model ---
+Analysis of Deviance Table (Type II Wald chisquare tests)
+
+Response: Copies_uL
+          Chisq Df Pr(>Chisq)  
+WaterType 7.992  2    0.01839 *
+Time      9.982  3    0.01872 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- Post-Hoc Comparison:Detection probability by Habitat ---
+$emmeans
+ WaterType  prob    SE  df asymp.LCL asymp.UCL
+ Pool      0.303 0.141 Inf     0.105     0.616
+ Riffle    0.865 0.101 Inf     0.540     0.972
+ Run       0.865 0.101 Inf     0.540     0.972
+
+Results are averaged over the levels of: Time 
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+$contrasts
+ contrast      odds.ratio     SE  df null z.ratio p.value
+ Pool / Riffle     0.0678 0.0765 Inf    1  -2.386  0.0449
+ Pool / Run        0.0678 0.0765 Inf    1  -2.386  0.0449
+ Riffle / Run      1.0000 1.1700 Inf    1   0.000  1.0000
+
+Results are averaged over the levels of: Time 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Tests are performed on the log odds ratio scale 
+
+
+--- Post-Hoc Comparison:Concentration by Intervale Time ---
+$emmeans
+ Time  response    SE  df asymp.LCL asymp.UCL
+ 4-7      1.281 0.354 Inf     0.745      2.20
+ 12-15    0.806 0.212 Inf     0.481      1.35
+ 21-24    2.885 0.951 Inf     1.512      5.51
+ 24       1.242 0.438 Inf     0.621      2.48
+
+Results are averaged over the levels of: WaterType 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+
+$contrasts
+ contrast          ratio    SE  df null z.ratio p.value
+ (4-7) / (12-15)   1.589 0.601 Inf    1   1.226  0.6102
+ (4-7) / (21-24)   0.444 0.186 Inf    1  -1.939  0.2117
+ (4-7) / 24        1.031 0.452 Inf    1   0.071  0.9999
+ (12-15) / (21-24) 0.279 0.113 Inf    1  -3.156  0.0087
+ (12-15) / 24      0.649 0.289 Inf    1  -0.972  0.7656
+ (21-24) / 24      2.324 1.170 Inf    1   1.681  0.3339
+
+Results are averaged over the levels of: WaterType 
+P value adjustment: tukey method for comparing a family of 4 estimates 
+Tests are performed on the log scale 
+
+
+--- Post-Hoc Comparison:Concentration by Habitat ---
+$emmeans
+ WaterType response    SE  df asymp.LCL asymp.UCL
+ Pool         0.667 0.238 Inf     0.331      1.34
+ Riffle       2.345 0.573 Inf     1.452      3.79
+ Run          1.703 0.385 Inf     1.094      2.65
+
+Results are averaged over the levels of: Time 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+
+$contrasts
+ contrast      ratio    SE  df null z.ratio p.value
+ Pool / Riffle 0.285 0.128 Inf    1  -2.792  0.0145
+ Pool / Run    0.392 0.163 Inf    1  -2.246  0.0637
+ Riffle / Run  1.377 0.473 Inf    1   0.931  0.6204
+
+Results are averaged over the levels of: Time 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Tests are performed on the log scale 
+
